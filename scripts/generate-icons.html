@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Open this file in a browser to generate and download the extension icons.
+     Icons are saved as PNG — move them to extension/assets/icons/ -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ADHD Toolkit — Icon Generator</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f0f1a; color: #e8e8f0; padding: 32px; }
+    h1 { color: #9a8afb; }
+    .canvases { display: flex; gap: 24px; align-items: flex-end; flex-wrap: wrap; margin: 24px 0; }
+    .icon-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    canvas { border: 1px solid #333355; border-radius: 6px; image-rendering: pixelated; }
+    a { color: #7c6af7; }
+    button {
+      margin-top: 24px; padding: 12px 28px; background: #7c6af7; color: #fff;
+      border: none; border-radius: 8px; font-size: 15px; cursor: pointer;
+    }
+    button:hover { background: #9a8afb; }
+    p { color: #8888aa; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>ADHD Toolkit — Icon Generator</h1>
+  <p>Icons are drawn below. Click "Download all" to save them, then move to <code>extension/assets/icons/</code>.</p>
+
+  <div class="canvases" id="canvases"></div>
+  <button onclick="downloadAll()">Download all icons</button>
+
+  <script>
+    const SIZES = [16, 32, 48, 128];
+    const canvases = {};
+
+    function drawIcon(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      const r = size / 2;
+
+      // Background circle
+      ctx.beginPath();
+      ctx.arc(r, r, r, 0, Math.PI * 2);
+      ctx.fillStyle = '#7c6af7';
+      ctx.fill();
+
+      // Inner highlight arc (top-left)
+      ctx.beginPath();
+      ctx.arc(r * 0.72, r * 0.6, r * 0.38, Math.PI, Math.PI * 1.85);
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.lineWidth = size * 0.07;
+      ctx.stroke();
+
+      // Letter "A" — bold, centered
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const fontSize = Math.round(size * 0.52);
+      ctx.font = `700 ${fontSize}px system-ui, -apple-system, sans-serif`;
+      ctx.fillText('A', r, r + size * 0.04);
+
+      // Small dot bottom-right (accent)
+      if (size >= 32) {
+        ctx.beginPath();
+        ctx.arc(r + r * 0.55, r + r * 0.55, size * 0.1, 0, Math.PI * 2);
+        ctx.fillStyle = '#ff6b6b';
+        ctx.fill();
+      }
+
+      return canvas;
+    }
+
+    const container = document.getElementById('canvases');
+    SIZES.forEach((size) => {
+      const canvas = drawIcon(size);
+      canvases[size] = canvas;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'icon-wrap';
+
+      // Show at 2× for small icons so they're visible
+      const display = canvas.cloneNode();
+      display.getContext('2d').drawImage(canvas, 0, 0);
+      const displaySize = Math.max(size, 64);
+      display.style.width = displaySize + 'px';
+      display.style.height = displaySize + 'px';
+      wrap.appendChild(display);
+
+      const label = document.createElement('span');
+      label.textContent = `${size}×${size}`;
+      label.style.fontSize = '12px';
+      label.style.color = '#8888aa';
+      wrap.appendChild(label);
+
+      container.appendChild(wrap);
+    });
+
+    function downloadAll() {
+      SIZES.forEach((size) => {
+        const link = document.createElement('a');
+        link.download = `icon${size}.png`;
+        link.href = canvases[size].toDataURL('image/png');
+        link.click();
+      });
+    }
+  </script>
+</body>
+</html>

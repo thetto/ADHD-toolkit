@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADHD Toolkit</title>
+  <link rel="stylesheet" href="../styles/popup.css" />
+</head>
+<body>
+
+  <div class="header">
+    <span class="header-icon">🧠</span>
+    <div>
+      <h1>ADHD Toolkit</h1>
+      <p>Accessible reading tools</p>
+    </div>
+  </div>
+
+  <div class="features">
+
+    <!-- Focus Bold -->
+    <div class="feature-row" id="row-focusBold">
+      <div class="feature-header" data-feature="focusBold">
+        <div class="feature-left">
+          <span class="feature-icon">𝗕</span>
+          <div>
+            <div class="feature-name">Focus Bold</div>
+            <div class="feature-desc">Bold the first letters of each word</div>
+          </div>
+        </div>
+        <label class="toggle" onclick="event.stopPropagation()">
+          <input type="checkbox" id="toggle-focusBold" data-feature="focusBold" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="feature-controls" id="ctrl-focusBold">
+        <div class="control-row">
+          <span class="control-label">Intensity</span>
+          <input type="range" id="focusBold-intensity" min="10" max="90" value="50" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Text Spacing -->
+    <div class="feature-row" id="row-textSpacing">
+      <div class="feature-header" data-feature="textSpacing">
+        <div class="feature-left">
+          <span class="feature-icon">↕</span>
+          <div>
+            <div class="feature-name">Text Spacing</div>
+            <div class="feature-desc">Line height &amp; letter spacing (WCAG 1.4.12)</div>
+          </div>
+        </div>
+        <label class="toggle" onclick="event.stopPropagation()">
+          <input type="checkbox" id="toggle-textSpacing" data-feature="textSpacing" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="feature-controls" id="ctrl-textSpacing">
+        <div class="control-row">
+          <span class="control-label">Level</span>
+          <input type="range" id="textSpacing-level" min="10" max="100" value="50" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Color Flow -->
+    <div class="feature-row" id="row-colorFlow">
+      <div class="feature-header" data-feature="colorFlow">
+        <div class="feature-left">
+          <span class="feature-icon">🌈</span>
+          <div>
+            <div class="feature-name">Color Flow</div>
+            <div class="feature-desc">Gradient colors guide eyes across lines</div>
+          </div>
+        </div>
+        <label class="toggle" onclick="event.stopPropagation()">
+          <input type="checkbox" id="toggle-colorFlow" data-feature="colorFlow" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="feature-controls" id="ctrl-colorFlow">
+        <div class="control-row">
+          <span class="control-label">Palette</span>
+          <select id="colorFlow-preset">
+            <option value="classic">Classic</option>
+            <option value="ocean">Ocean</option>
+            <option value="sunset">Sunset</option>
+            <option value="forest">Forest</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Font Switcher -->
+    <div class="feature-row" id="row-fontSwitcher">
+      <div class="feature-header" data-feature="fontSwitcher">
+        <div class="feature-left">
+          <span class="feature-icon">Aa</span>
+          <div>
+            <div class="feature-name">Accessible Font</div>
+            <div class="feature-desc">Atkinson · Lexend · OpenDyslexic</div>
+          </div>
+        </div>
+        <label class="toggle" onclick="event.stopPropagation()">
+          <input type="checkbox" id="toggle-fontSwitcher" data-feature="fontSwitcher" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="feature-controls" id="ctrl-fontSwitcher">
+        <div class="control-row">
+          <span class="control-label">Font</span>
+          <select id="fontSwitcher-font">
+            <option value="atkinson">Atkinson Hyperlegible</option>
+            <option value="lexend">Lexend</option>
+            <option value="opendyslexic">OpenDyslexic</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reading Ruler -->
+    <div class="feature-row" id="row-readingRuler">
+      <div class="feature-header" data-feature="readingRuler">
+        <div class="feature-left">
+          <span class="feature-icon">━</span>
+          <div>
+            <div class="feature-name">Reading Ruler</div>
+            <div class="feature-desc">Bar that follows cursor line by line</div>
+          </div>
+        </div>
+        <label class="toggle" onclick="event.stopPropagation()">
+          <input type="checkbox" id="toggle-readingRuler" data-feature="readingRuler" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="feature-controls" id="ctrl-readingRuler">
+        <div class="control-row">
+          <span class="control-label">Color</span>
+          <div class="color-row" id="ruler-colors">
+            <div class="color-swatch active" data-color="#ffff00" style="background:#ffff00" title="Yellow"></div>
+            <div class="color-swatch" data-color="#b3d9ff" style="background:#b3d9ff" title="Blue"></div>
+            <div class="color-swatch" data-color="#c8f0c8" style="background:#c8f0c8" title="Green"></div>
+            <div class="color-swatch" data-color="#ffd6b3" style="background:#ffd6b3" title="Peach"></div>
+            <div class="color-swatch" data-color="#e0d0ff" style="background:#e0d0ff" title="Lavender"></div>
+          </div>
+        </div>
+        <div class="control-row">
+          <span class="control-label">Opacity</span>
+          <input type="range" id="readingRuler-opacity" min="10" max="70" value="30" />
+        </div>
+        <div class="control-row">
+          <span class="control-label">Height</span>
+          <input type="range" id="readingRuler-height" min="20" max="80" value="40" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Color Overlay -->
+    <div class="feature-row" id="row-colorOverlay">
+      <div class="feature-header" data-feature="colorOverlay">
+        <div class="feature-left">
+          <span class="feature-icon">🎨</span>
+          <div>
+            <div class="feature-name">Color Overlay</div>
+            <div class="feature-desc">Irlen-style tint to reduce visual stress</div>
+          </div>
+        </div>
+        <label class="toggle" onclick="event.stopPropagation()">
+          <input type="checkbox" id="toggle-colorOverlay" data-feature="colorOverlay" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="feature-controls" id="ctrl-colorOverlay">
+        <div class="control-row">
+          <span class="control-label">Color</span>
+          <div class="color-row" id="overlay-colors">
+            <div class="color-swatch active" data-color="#ffe599" style="background:#ffe599" title="Yellow"></div>
+            <div class="color-swatch" data-color="#b3d9ff" style="background:#b3d9ff" title="Blue"></div>
+            <div class="color-swatch" data-color="#c8f0c8" style="background:#c8f0c8" title="Green"></div>
+            <div class="color-swatch" data-color="#ffd6b3" style="background:#ffd6b3" title="Peach"></div>
+            <div class="color-swatch" data-color="#e0d0ff" style="background:#e0d0ff" title="Lavender"></div>
+            <div class="color-swatch" data-color="#ffc0cb" style="background:#ffc0cb" title="Rose"></div>
+            <div class="color-swatch" data-color="#b3fff0" style="background:#b3fff0" title="Aqua"></div>
+          </div>
+        </div>
+        <div class="control-row">
+          <span class="control-label">Opacity</span>
+          <input type="range" id="colorOverlay-opacity" min="5" max="50" value="15" />
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Open source · No data collected ·
+    <a href="https://github.com/adhd-toolkit" target="_blank">GitHub</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

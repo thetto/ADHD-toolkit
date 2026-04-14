@@ -1,0 +1,24 @@
+{
+  "timeZone": "Europe/Rome",
+  "dependencies": {},
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/documents",
+    "https://www.googleapis.com/auth/script.container.ui"
+  ],
+  "addOns": {
+    "common": {
+      "name": "ADHD Toolkit",
+      "logoUrl": "https://www.gstatic.com/images/icons/material/system/1x/accessibility_black_24dp.png",
+      "homepageTrigger": {
+        "runFunction": "onHomepage"
+      }
+    },
+    "docs": {
+      "onFileScopeGranted": {
+        "runFunction": "onFileScopeGranted"
+      }
+    }
+  }
+}

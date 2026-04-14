@@ -1,0 +1,12 @@
+# Downloaded fonts (run scripts/download-fonts.js to populate)
+extension/assets/fonts/*/
+
+# Keep the fonts directory itself
+!extension/assets/fonts/.gitkeep
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db

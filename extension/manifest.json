@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "ADHD Toolkit",
+  "description": "Swiss army knife of reading aids for ADHD: focus bold, dyslexia fonts, reading ruler, color overlays, text spacing, color flow.",
+  "version": "0.1.0",
+  "icons": {
+    "16":  "assets/icons/icon16.png",
+    "32":  "assets/icons/icon32.png",
+    "48":  "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "permissions": ["scripting", "storage", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "adhd-toolkit@extension",
+      "strict_min_version": "109.0"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "content/features/focus-bold.js",
+        "content/features/font-switcher.js",
+        "content/features/reading-ruler.js",
+        "content/features/color-overlay.js",
+        "content/features/text-spacing.js",
+        "content/features/color-flow.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "ADHD Toolkit",
+    "default_icon": {
+      "16":  "assets/icons/icon16.png",
+      "32":  "assets/icons/icon32.png",
+      "48":  "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/fonts/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
