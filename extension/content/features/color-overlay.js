@@ -3,18 +3,6 @@
 
 (function () {
   const ID = 'adhd-color-overlay';
-  const PRESETS = {
-    yellow:    '#ffe599',
-    blue:      '#b3d9ff',
-    green:     '#c8f0c8',
-    peach:     '#ffd6b3',
-    lavender:  '#e0d0ff',
-    rose:      '#ffc0cb',
-    aqua:      '#b3fff0',
-    gray:      '#d0d0d0',
-    goldenrod: '#ffd700',
-    white:     '#ffffff',
-  };
 
   function hexToRgb(hex) {
     const h = hex.replace('#', '');
